@@ -18,6 +18,15 @@ class Item:
         self.name = name
         self.description = description
     
+teaTeacup = Item("Unflavored Tea", "Tea in a chipped teacup. It's a wonder the tea hasn't spilled everywhere")
+teacup = Item("Teacup", "An empty teacup. It's very chipped, but the pattern around the rim must have been fancy at some point")
+tea = Item("Tea", "A box of tea. It's mostly used, and smells more like dust than tea")
+sugar = Item("Sugar", "It's a bag of sugar! It's mostly empty, only a few spoonfuls left")
+milk = Item("Milk", "A bottle of milk. It's half-full, and smells fine? Let's use it anyway")
+waterKettle = Item("Kettle with Water", "It's the red kettle, with water in it. Is it heavy?")
+kettle = Item("Kettle", "A rust red kettle. I mean it's painted red, not that it's rusty")
+matches = Item("Matches", "A small book of matches. All of the first row is used")
+
 
 
 
@@ -41,12 +50,25 @@ class Stove:
         
         self.description = "A gas stove" + self.xtraDesc
 
+
+    
+
 class Kitchen(Room):
-    description = "A dingy kitchen. Theres a gas stove in the corner"
-    interactableItems = {"stove": Stove()}
+    description = "A dingy kitchen. Theres a gas stove in the corner. Theres a cuboard as well."
+
+
+    cuboard = Room(
+        name="Kitchen Cuboards",
+        description="The cupboards are reletivly bare. Theres a kettle and tea. Oh, in the corner theres a book of matches",
+        interactableItems= {"tea" : tea, "kettle": kettle, "matches": matches}
+    )
+
+    interactableItems = {"stove": Stove(), "cuboard": cuboard}
     name = "Kitchen"
 
     
+
+
     def interact(self, item: str) -> Item:
         match item:
             case "Matches":
@@ -74,15 +96,3 @@ class Kitchen(Room):
                     return None
                 
                     
-
-
-
-teaTeacup = Item("Unflavored Tea", "Tea in a chipped teacup. It's a wonder the tea hasn't spilled everywhere")
-teacup = Item("Teacup", "An empty teacup. It's very chipped, but the pattern around the rim must have been fancy at some point")
-tea = Item("Tea", "A box of tea. It's mostly used, and smells more like dust than tea")
-sugar = Item("Sugar", "It's a bag of sugar! It's mostly empty, only a few spoonfuls left")
-milk = Item("Milk", "A bottle of milk. It's half-full, and smells fine? Let's use it anyway")
-waterKettle = Item("Kettle with Water", "It's the red kettle, with water in it. Is it heavy?")
-kettle = Item("Kettle", "A rust red kettle. I mean it's painted red, not that it's rusty")
-matches = Item("Matches", "A small book of matches. All of the first row is used")
-
